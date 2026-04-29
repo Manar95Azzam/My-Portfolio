@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react"; // Added useCallback
 import { Container, Row, Col } from "react-bootstrap";
 
 export const Banner = () => {
@@ -6,17 +6,13 @@ export const Banner = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [text, setText] = useState("");
   const [delta, setDelta] = useState(150);
+  
+  // These variables are static, so they can stay inside or be moved outside
   const toRotate = ["Web Developer", "UI Designer", "React Developer"];
   const period = 1500;
 
-  useEffect(() => {
-    let ticker = setInterval(() => {
-      tick();
-    }, delta);
-    return () => clearInterval(ticker);
-  }, [text, delta]);
-
-  const tick = () => {
+  // 1. Wrap tick in useCallback so its identity doesn't change on every render
+  const tick = useCallback(() => {
     let i = loopNum % toRotate.length;
     let fullText = toRotate[i];
     let updatedText = isDeleting
@@ -37,11 +33,19 @@ export const Banner = () => {
       setLoopNum(loopNum + 1);
       setDelta(150);
     }
-  };
+  }, [isDeleting, loopNum, text.length, toRotate]); // Dependencies for tick
+
+  // 2. Now 'tick' can be safely added to the dependency array
+  useEffect(() => {
+    let ticker = setInterval(() => {
+      tick();
+    }, delta);
+
+    return () => clearInterval(ticker);
+  }, [tick, delta]); // Added tick here
 
   return (
     <section className="banner" id="home">
-      {}
       <div className="particles">
         {[...Array(12)].map((_, i) => (
           <span
@@ -95,7 +99,6 @@ export const Banner = () => {
           </Col>
           <Col xs={12} md={6} xl={5} className="banner-img-col">
             <div className="banner-illustration">
-              {}
               <div className="planet">
                 <div className="planet-ring"></div>
               </div>
