@@ -1,0 +1,18 @@
+{
+  "files": {
+    "main.css": "/My-Portfolio/static/css/main.fa78b362.css",
+    "main.js": "/My-Portfolio/static/js/main.32e2da2a.js",
+    "static/js/453.690d2461.chunk.js": "/My-Portfolio/static/js/453.690d2461.chunk.js",
+    "static/media/revicons.eot": "/My-Portfolio/static/media/revicons.a77de540a38981833f9e.eot",
+    "static/media/revicons.ttf": "/My-Portfolio/static/media/revicons.57fd05d4ae650374c8de.ttf",
+    "static/media/revicons.woff": "/My-Portfolio/static/media/revicons.e8746a624ed098489406.woff",
+    "index.html": "/My-Portfolio/index.html",
+    "main.fa78b362.css.map": "/My-Portfolio/static/css/main.fa78b362.css.map",
+    "main.32e2da2a.js.map": "/My-Portfolio/static/js/main.32e2da2a.js.map",
+    "453.690d2461.chunk.js.map": "/My-Portfolio/static/js/453.690d2461.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.fa78b362.css",
+    "static/js/main.32e2da2a.js"
+  ]
+}
