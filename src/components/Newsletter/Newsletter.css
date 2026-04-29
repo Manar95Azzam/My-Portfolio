@@ -1,0 +1,74 @@
+.newsletter {
+  position: relative;
+  padding: 80px 20px;
+  text-align: center;
+  color: #fff;
+
+}
+
+.newsletter::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(1, 0, 8, 0.922);
+  z-index: 0;
+}
+
+.newsletter h2 {
+  position: relative;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #ff69b4, #8a2be2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  z-index: 1;
+}
+
+.newsletter form {
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto;
+  z-index: 1;
+}
+
+.newsletter input {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(38, 8, 98, 0.1);
+  color: #fff;
+}
+
+.newsletter input::placeholder {
+  color: #ccc;
+}
+
+.newsletter button {
+  width: 100%;
+  padding: 12px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #731984, #4a2fbd);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.newsletter button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.success {
+  color: #4caf50;
+  margin-top: 10px;
+}
+
+.danger {
+  color: #f44336;
+  margin-top: 10px;
+}

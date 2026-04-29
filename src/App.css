@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=Centra:wght@400;500;700&display=swap');
+
+ 
+:root {
+  --black: #605b5bd6;
+  --dark: #1a1a2e;
+  --purple-dark: #4A2FBD;
+  --purple-mid: #731984;
+  --purple-light: #d42990;
+  --white: #fff;
+  --offwhite: #B8B8B8;
+  --font-main: 'DM Sans', sans-serif;
+}
+
+ 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+nav.navbar {
+  padding: 18px 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 9999;
+  transition: 0.32s ease-in-out;
+  background: transparent;
+}
+
+nav.navbar.scrolled {
+  padding: 0;
+  background: rgba(12, 12, 12, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+nav.navbar .navbar-logo-text {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--white);
+  letter-spacing: 2px;
+}
+
+nav.navbar a.navbar-brand {
+  width: 9%;
+}
+
+nav.navbar .navbar-nav .nav-link.navbar-link {
+  font-weight: 400;
+  color: var(--white) !important;
+  letter-spacing: 0.8px;
+  padding: 0 25px;
+  font-size: 18px;
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+
+nav.navbar .navbar-nav .nav-link.navbar-link:hover,
+nav.navbar .navbar-nav .nav-link.navbar-link.active {
+  opacity: 1;
+}
+
+span.navbar-text {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.social-icon {
+  display: inline-block;
+}
+
+.social-icon a {
+  width: 42px;
+  height: 42px;
+  background: rgba(217, 217, 217, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  margin-right: 6px;
+  transition: all 0.3s;
+  color: var(--white);
+}
+
+.social-icon a:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.social-icon a svg {
+  width: 18px;
+  height: 18px;
+}
+
+
+nav.navbar .vvd,
+.vvd {
+  font-weight: 700;
+  color: var(--white);
+  border: 1px solid var(--white);
+  padding: 18px 34px;
+  font-size: 18px;
+  margin-left: 18px;
+  position: relative;
+  background-color: transparent;
+  transition: 0.3s ease-in-out;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.vvd:before {
+  content: '';
+  width: 0%;
+  height: 100%;
+  position: absolute;
+  background-color: var(--white);
+  left: 0;
+  top: 0;
+  z-index: -1;
+  transition: 0.3s ease-in-out;
+}
+
+.vvd:hover {
+  color: var(--black);
+}
+
+.vvd:hover::before {
+  content: '';
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+.vvd span {
+  z-index: 1;
+}
+
+/* Hamburger toggler on mobile */
+nav.navbar .navbar-toggler:active,
+nav.navbar .navbar-toggler:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+nav.navbar .navbar-toggler-icon {
+  width: 24px;
+  height: 17px;
+  background-image: none;
+  position: relative;
+  border-bottom: 2px solid var(--white);
+  transition: all 300ms linear;
+  top: -2px;
+}
+
+nav.navbar .navbar-toggler-icon:focus {
+  border-bottom: 2px solid var(--white);
+}
+
+nav.navbar .navbar-toggler-icon:after,
+nav.navbar .navbar-toggler-icon:before {
+  width: 24px;
+  position: absolute;
+  height: 2px;
+  background-color: var(--white);
+  top: 0;
+  left: 0;
+  content: '';
+  z-index: 2;
+  transition: all 300ms linear;
+}
+
+nav.navbar .navbar-toggler-icon:after {
+  top: 8px;
+}
+
+/* ============================================================
+   BANNER
+   ============================================================ */
+.banner {
+  margin-top: 0;
+  padding: 260px 0 100px 0;
+  background: linear-gradient(
+    135deg,
+    #090d1f 0%,
+    #1a0533 40%,
+    #2d1b6e 70%,
+    #0d0d1a 100%
+  );
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(214, 116, 175, 0.25) 0%, transparent 70%);
+  top: -100px;
+  right: -100px;
+  border-radius: 50%;
+}
+
+
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.2; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.5); }
+}
+
+.banner .tagline {
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 8px 10px;
+  background: linear-gradient(90.21deg, rgba(170, 54, 124, 0.5) -5.91%, rgba(74, 47, 189, 0.5) 111.58%);
+  border: 1px solid rgba(160, 185, 226, 0.5);
+  font-size: 20px;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.banner h1 {
+  color:  #5ea1c3;
+  font-size: 65px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.banner p {
+ color: #b69eaa;
+  font-size: 18px;
+  letter-spacing: 0.8px;
+  line-height: 1.5em;
+  width: 96%;
+}
+
+.banner-btn {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 20px;
+  margin-top: 60px;
+  letter-spacing: 0.8px;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  gap: 8px;
+  transition: all 0.3s;
+  padding: 0;
+}
+
+.banner-btn:hover {
+  opacity: 0.8;
+  gap: 14px;
+}
+
+.banner-btn .arrow {
+  font-size: 24px;
+  transition: margin-left 0.3s;
+}
+
+/* Typewriter cursor */
+.txt-rotate > .wrap {
+  border-right: 0.08em solid #666;
+}
+
+/* CSS Illustration (astronaut/planet) */
+.banner-img-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 40px;
+}
+
+.banner-illustration {
+  position: relative;
+  width: 340px;
+  height: 340px;
+}
+
+.planet {
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle at 40% 40%, #6b4f8e, #1a0533);
+  border-radius: 50%;
+  position: absolute;
+  top: 80px;
+  left: 80px;
+  box-shadow: 0 0 60px rgba(170, 54, 124, 0.4);
+  animation: float 4s ease-in-out infinite;
+}
+
+.planet-ring {
+  width: 240px;
+  height: 60px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  position: absolute;
+  top: 60px;
+  left: -30px;
+  transform: rotateX(70deg);
+}
+
+.astronaut {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  animation: float 3s ease-in-out infinite reverse;
+}
+
+.astronaut-head {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  margin: 0 auto 4px;
+  position: relative;
+}
+
+.astronaut-head::after {
+  content: '';
+  width: 26px;
+  height: 20px;
+  background: rgba(100, 180, 255, 0.5);
+  border-radius: 50%;
+  position: absolute;
+  top: 8px;
+  left: 7px;
+}
+
+.astronaut-body {
+  width: 50px;
+  height: 55px;
+  background: #e0e0e0;
+  border-radius: 12px;
+  margin: 0 auto;
+}
+
+.astronaut-arm {
+  width: 14px;
+  height: 36px;
+  background: #e0e0e0;
+  border-radius: 8px;
+  position: absolute;
+  top: 46px;
+}
+
+.astronaut-arm.left { left: -16px; transform: rotate(-20deg); }
+.astronaut-arm.right { right: -16px; transform: rotate(20deg); }
+
+.orbit-dot {
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  position: absolute;
+}
+
+.orbit-dot.d1 { top: 20px; left: 30px; animation: twinkle 2s infinite; }
+.orbit-dot.d2 { bottom: 40px; right: 20px; animation: twinkle 2.5s infinite; width: 6px; height: 6px; }
+.orbit-dot.d3 { top: 50%; left: 10px; animation: twinkle 1.8s infinite; width: 8px; height: 8px; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+.skill {
+  padding: 0 0 50px 0;
+  position: relative;
+  background: #121212;
+}
+
+.skill-bx {
+  background: #13024f;
+  border-radius: 64px;
+  text-align: center;
+  padding: 60px 50px;
+  margin-top: -60px;
+}
+
+.skill h2 {
+  font-size: 45px;
+  font-weight: 700;
+}
+
+.skill p {
+  color: var(--offwhite);
+  font-size: 18px;
+  letter-spacing: 0.8px;
+  line-height: 1.5em;
+  margin: 14px 0 75px 0;
+}
+
+.skill-slider {
+  width: 80%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.skill-slider .item {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.skill-slider .item h5 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+.react-multi-carousel-list button {
+  background: rgba(90, 111, 174, 0.1) !important;
+  border: 1px solid rgba(33, 8, 162, 0.3) !important;
+}
+
+.background-image-left {
+  position: absolute;
+  width: 320px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(74, 47, 189, 0.5) 0%, transparent 70%);
+  bottom: 0;
+  left: -150px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .banner h1 { font-size: 40px; }
+  .banner { padding: 150px 0 80px; }
+  nav.navbar .vvd { padding: 10px 20px; font-size: 14px; }
+  .skill-bx { padding: 40px 20px; }
+  .skill-slider { width: 100%; }
+  .banner-illustration { width: 260px; height: 260px; }
+  .planet { width: 130px; height: 130px; top: 60px; left: 65px; }
+}
